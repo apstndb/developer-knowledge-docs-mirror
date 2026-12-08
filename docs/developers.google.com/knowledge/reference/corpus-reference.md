@@ -12,7 +12,7 @@ The Developer Knowledge API and MCP server can search and get documents from pub
 
 - [ai.google.dev](http://ai.google.dev/)
 
-- [antigravity.google](http://antigravity.google/)
+- [antigravity.google](https://antigravity.google/)
 
 - [cloud.google.com](https://cloud.google.com)
 

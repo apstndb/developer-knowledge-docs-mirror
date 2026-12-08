@@ -145,7 +145,7 @@ This page provides information about updates to the Developer Knowledge API and 
 - The following domains are now included in the corpus:
 
   - [adk.dev](https://adk.dev)
-  - [antigravity.google](http://antigravity.google/)
+  - [antigravity.google](https://antigravity.google/)
   - [geminicli.com](https://geminicli.com)
   - [go.dev](https://go.dev)
 
