@@ -157,13 +157,16 @@ You can filter your search results using the following parent document fields:
 - `content_length_bytes` (integer): the length of the document's `content` field in bytes.
 - `data_source` (string): the source domain of the document, such as `docs.cloud.google.com` or `firebase.google.com` . See the [corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) for all supported data sources.
 - `update_time` (timestamp): the timestamp when the document was last updated. Values must use RFC 3339 format (for example, `"2025-01-01T00:00:00Z"` ).
-- `uri` (string): the full URI of the document (for example, `https://docs.cloud.google.com/bigquery/docs/tables` ).
+- `uri` (string): the document URI (for example, `https://docs.cloud.google.com/bigquery/docs/tables` or `https://docs.cloud.google.com/bigquery/*` ).
 
 ### Supported operators
 
 The filter expression parser supports different operators depending on the field's data type:
 
-- **String fields** ( `data_source` , `uri` ): support `=` (equals) and `!=` (not equals) for exact string matching. Partial, prefix, and regular expression matches aren't supported.
+- **String fields** ( `data_source` , `uri` ): support `=` (equals) and `!=` (not equals) for exact string matching. The `uri` field also supports `*` wildcard matching:
+  - Each dot-separated label in the hostname can be either a literal or a single `*` (for example, `uri = "https://*.google.com/bigquery/*"` or `uri = "https://*/bigquery/*"` ), where `*` matches zero or more labels. Prefix wildcards aren't supported for hostnames.
+  - Each path segment can be either a literal, a single `*` , or a prefix of up to 12 characters followed by `*` (for example, `uri = "https://docs.cloud.google.com/bigquery/*"` , `uri = "https://docs.cloud.google.com/*/*/reference/*"` , `uri = "https://docs.cloud.google.com/*/docs/release-notes"` , or `uri = "https://docs.cloud.google.com/big*/*"` ), where `/*/` matches a single path segment at that position and a trailing `/*` matches zero or more additional path segments.
+  - Wildcard `uri` filters support up to five path segments before a trailing `/*` , or four without a trailing `/*` .
 - **Timestamp fields** ( `update_time` ): support `=` , `<` , `<=` , `>` , and `>=` .
 - **Integer fields** ( `content_length_bytes` ): support `=` , `!=` , `<` , `<=` , `>` , and `>=` .
 - **Logical operators** : combine conditions using `AND` , `OR` , and `NOT` (or `-` ).
@@ -221,6 +224,31 @@ gcloud developer-knowledge documents search-chunks \
 curl -G "https://developerknowledge.googleapis.com/v1/documents:searchDocumentChunks" \
   --data-urlencode "query=database" \
   --data-urlencode 'filter=data_source = "docs.cloud.google.com" OR data_source = "firebase.google.com"' \
+  --data-urlencode "key=$DEVELOPERKNOWLEDGE_API_KEY"
+```
+
+#### Filter by URI with wildcards
+
+Use `*` wildcards with the `uri` field to restrict search results to a specific documentation path or pattern:
+
+```
+uri = "https://docs.cloud.google.com/bigquery/*"
+```
+
+### gcloud
+
+```
+gcloud developer-knowledge documents search-chunks \
+  --query="partitioned tables" \
+  --query-filter='uri = "https://docs.cloud.google.com/bigquery/*"'
+```
+
+### REST
+
+```
+curl -G "https://developerknowledge.googleapis.com/v1/documents:searchDocumentChunks" \
+  --data-urlencode "query=partitioned tables" \
+  --data-urlencode 'filter=uri = "https://docs.cloud.google.com/bigquery/*"' \
   --data-urlencode "key=$DEVELOPERKNOWLEDGE_API_KEY"
 ```
 
@@ -350,7 +378,7 @@ The response is a [`Document`](https://developers.google.com/knowledge/reference
 When referencing documents in the Developer Knowledge API, note the difference between resource names and web URIs:
 
 - **Resource name** ( `parent` , `name` ): formatted as `documents/{uri_without_scheme}` (for example, `documents/docs.cloud.google.com/storage/docs/creating-buckets` ). Pass this value as the positional argument in `gcloud developer-knowledge documents describe` , the path parameter in `GetDocument` , or in the `names` parameter of `BatchGetDocuments` .
-- **Web URI** ( `uri` ): full web URL including the scheme (for example, `https://docs.cloud.google.com/storage/docs/creating-buckets` ). Use this format for the `uri` field when constructing `--query-filter` or `filter` expressions (for example, `uri = "https://docs.cloud.google.com/storage/docs/creating-buckets"` ).
+- **Web URI** ( `uri` ): full web URL including the scheme (for example, `https://docs.cloud.google.com/storage/docs/creating-buckets` ). Use this format for the `uri` field when constructing `--query-filter` or `filter` expressions (for example, `uri = "https://docs.cloud.google.com/storage/docs/creating-buckets"` or `uri = "https://docs.cloud.google.com/storage/*"` ).
 
 ## Retrieve multiple documents with `BatchGetDocuments`
 

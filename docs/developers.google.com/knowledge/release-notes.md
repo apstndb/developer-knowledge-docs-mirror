@@ -8,6 +8,10 @@ data_source: developers.google.com
 
 This page provides information about updates to the Developer Knowledge API and Developer Knowledge MCP server. Check this page for announcements about new or updated features, bug fixes, and known issues.
 
+## December 8, 2026
+
+- `AnswerQuery` and `SearchDocumentChunks` now support `*` wildcards when filtering on the `uri` field. For more information, see [Filter search results](https://developers.google.com/knowledge/search-retrieve#filter-results) and the reference for [`AnswerQueryRequest.filter`](https://developers.google.com/knowledge/reference/rest/v1/TopLevel/answerQuery#body.request_body.FIELDS.filter) and [`SearchDocumentChunksRequest.filter`](https://developers.google.com/knowledge/reference/rest/v1/documents/searchDocumentChunks#body.QUERY_PARAMETERS.filter) .
+
 ## November 18, 2026
 
 - The following domain is now included in the corpus:
@@ -90,7 +94,7 @@ This page provides information about updates to the Developer Knowledge API and 
 ## August 7, 2026
 
 - (v1alpha) `DocumentChunk` messages now include a `relevance_score` field in the range `[0.0, 1.0]` , indicating the chunk's relevance to `AnswerQuery` or `SearchDocumentChunks` queries.
-- (v1alpha) `AnswerQueryRequest` now supports filtering search results using the `filter` field. For more information, see the reference for [`AnswerQueryRequest.filter`](https://developers.google.com/knowledge/reference/rest/v1alpha/TopLevel/answerQuery#body.QUERY_PARAMETERS.filter) .
+- (v1alpha) `AnswerQueryRequest` now supports filtering search results using the `filter` field. For more information, see the reference for [`AnswerQueryRequest.filter`](https://developers.google.com/knowledge/reference/rest/v1alpha/TopLevel/answerQuery#body.request_body.FIELDS.filter) .
 
 ## July 27, 2026
 

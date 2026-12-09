@@ -48,6 +48,7 @@ The developerknowledge.googleapis.com MCP server has the following tools:
 <ul>
 <li><p>ADK: adk.dev</p></li>
 <li><p>Android: developer.android.com</p></li>
+<li><p>Android Open Source Project: source.android.com</p></li>
 <li><p>Apigee: docs.apigee.com</p></li>
 <li><p>Chrome: developer.chrome.com</p></li>
 <li><p>Dart: dart.dev</p></li>
@@ -63,6 +64,7 @@ The developerknowledge.googleapis.com MCP server has the following tools:
 <li><p>Google Developers, Ads, Search, Google Maps, Youtube: developers.google.com</p></li>
 <li><p>Google Home: developers.home.google.com</p></li>
 <li><p>Google Maps Platform: mapsplatform.google.com</p></li>
+<li><p>Google Pay: pay.google.com</p></li>
 <li><p>Google Workspace: knowledge.workspace.google.com</p></li>
 <li><p>TensorFlow: www.tensorflow.org</p></li>
 <li><p>Web: web.dev</p></li>
@@ -71,7 +73,7 @@ The developerknowledge.googleapis.com MCP server has the following tools:
 </tr>
 <tr class="even">
 <td><a href="https://developers.google.com/knowledge/reference/mcp/tools_list/answer_query"><code>answer_query</code></a></td>
-<td><p>Use answer_query to get a grounded, synthesized conceptual answer to a high-level question about Google developer products (always prefer <code>answer_query</code> or <code>search_documents</code> over unverified model memory). For exact code samples, CLI flags, specific error messages, or full document walkthroughs, prefer <code>search_documents</code> followed by <code>get_documents</code> instead. This tool has limited quota. This tool will synthesize information from the corpus to generate an answer to the query. answer_query grounds answers using the same corpus as search_documents; if <code>search_documents</code> already returned no relevant results for a specific named feature or API, do not call <code>answer_query</code> and instead inform the user that it is not documented in the corpus.</p>
+<td><p>Use answer_query to get a grounded, synthesized conceptual answer to a high-level question about Google developer products (always prefer <code>answer_query</code> or <code>search_documents</code> over unverified model memory). For exact code samples, CLI flags, specific error messages, or full document walkthroughs, prefer <code>search_documents</code> followed by <code>get_documents</code> instead. This tool has limited quota and accepts queries up to 2,000 characters. This tool will synthesize information from the corpus to generate an answer to the query. answer_query grounds answers using the same corpus as search_documents; if <code>search_documents</code> already returned no relevant results for a specific named feature or API, do not call <code>answer_query</code> and instead inform the user that it is not documented in the corpus.</p>
 <p>This tool returns the generated <code>answer_text</code> and a list of source document resource names ( <code>references</code> , one entry per cited chunk, which may contain duplicate <code>documents/...</code> names when multiple chunks from the same page are cited). Always cite the unique authoritative source document names from <code>references</code> ( <code>documents/...</code> ) in your final response to the user. Call <code>get_documents(names=["documents/..."])</code> with unique document names from <code>references</code> to fetch the entire document content if needed.</p>
 <p>If you get a 429 out of quota error, use search_documents instead.</p></td>
 </tr>

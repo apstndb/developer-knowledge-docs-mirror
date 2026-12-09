@@ -35,7 +35,7 @@ gcloud developer-knowledge answer-query --query="How do I deploy a Cloud Run fun
 REQUIRED FLAGS
 
 `--query` = `QUERY`  
-The query to answer.
+Query to answer. Maximum length is 2,000 characters.
 
 OPTIONAL FLAGS
 

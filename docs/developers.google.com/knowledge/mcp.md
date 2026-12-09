@@ -52,7 +52,7 @@ You can generate an API key using either the Google Cloud console or the gcloud 
 
 ### Google Cloud Console
 
-1.  Open the [Developer Knowledge API page](https://console.cloud.google.com/start/api?id=developerknowledge.googleapis.com) in the Google Cloud console.
+1.  Open the [Developer Knowledge API page](https://console.cloud.google.com/apis/library/developerknowledge.googleapis.com) in the Google Cloud console.
 2.  Select your Google Cloud project and click **Enable** .
 3.  Go to the [Credentials page](https://console.cloud.google.com/apis/credentials) .
 4.  Click **Create credentials** and select **API key** .
@@ -609,7 +609,7 @@ See the [Corpus reference](https://developers.google.com/knowledge/reference/cor
 
 ## Known limitations
 
-- **Public documentation only** : The server indexes only publicly available documentation listed in the [Corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) . Internal documents, private repositories, and third-party resources are not included.
+- **Public documentation only** : The server indexes only publicly available documentation listed in the [Corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) .
 - **English language** : The server indexes and returns documentation in English only.
 - **Network dependency and VPC Service Controls** : Because the Developer Knowledge MCP server is a remote hosted service, your client must have network connectivity to reach `https://developerknowledge.googleapis.com` .
   - **Inside Google Cloud VPC networks** : Public internet egress is not required. You can reach `developerknowledge.googleapis.com` privately without external IP addresses or Cloud NAT by routing traffic using [Private Google Access](https://cloud.google.com/vpc/docs/private-google-access) ( `private.googleapis.com` / `199.36.153.8/30` ) or a Private Service Connect (PSC) endpoint targeting the `all-apis` bundle.

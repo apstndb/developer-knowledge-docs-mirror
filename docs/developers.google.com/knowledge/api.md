@@ -49,7 +49,7 @@ To use the Developer Knowledge API, you first need to enable it for your Google 
 
 > **Tip:** If you don't have a Google Cloud project, create one using the [Google Cloud](https://developers.google.com/workspace/guides/create-project) or [Firebase](https://firebase.google.com/docs/android/setup#create-firebase-project) instructions.
 
-1.  Open the [Developer Knowledge API page](https://console.cloud.google.com/start/api?id=developerknowledge.googleapis.com) in the Google APIs library.
+1.  Open the [Developer Knowledge API page](https://console.cloud.google.com/apis/library/developerknowledge.googleapis.com) in the Google APIs library.
 2.  Check that you have the correct project selected in which you intend to use the API.
 3.  Click **Enable** . No specific IAM roles are required to enable or use the API.
 

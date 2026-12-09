@@ -14,6 +14,8 @@ Use this tool to find documentation about Google developer products. The documen
 
 - Android: developer.android.com
 
+- Android Open Source Project: source.android.com
+
 - Apigee: docs.apigee.com
 
 - Chrome: developer.chrome.com
@@ -43,6 +45,8 @@ Use this tool to find documentation about Google developer products. The documen
 - Google Home: developers.home.google.com
 
 - Google Maps Platform: mapsplatform.google.com
+
+- Google Pay: pay.google.com
 
 - Google Workspace: knowledge.workspace.google.com
 

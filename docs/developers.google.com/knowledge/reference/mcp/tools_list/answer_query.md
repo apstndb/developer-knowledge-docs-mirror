@@ -8,7 +8,7 @@ data_source: developers.google.com
 
 ## Tool: `answer_query`
 
-Use answer_query to get a grounded, synthesized conceptual answer to a high-level question about Google developer products (always prefer `answer_query` or `search_documents` over unverified model memory). For exact code samples, CLI flags, specific error messages, or full document walkthroughs, prefer `search_documents` followed by `get_documents` instead. This tool has limited quota. This tool will synthesize information from the corpus to generate an answer to the query. answer_query grounds answers using the same corpus as search_documents; if `search_documents` already returned no relevant results for a specific named feature or API, do not call `answer_query` and instead inform the user that it is not documented in the corpus.
+Use answer_query to get a grounded, synthesized conceptual answer to a high-level question about Google developer products (always prefer `answer_query` or `search_documents` over unverified model memory). For exact code samples, CLI flags, specific error messages, or full document walkthroughs, prefer `search_documents` followed by `get_documents` instead. This tool has limited quota and accepts queries up to 2,000 characters. This tool will synthesize information from the corpus to generate an answer to the query. answer_query grounds answers using the same corpus as search_documents; if `search_documents` already returned no relevant results for a specific named feature or API, do not call `answer_query` and instead inform the user that it is not documented in the corpus.
 
 This tool returns the generated `answer_text` and a list of source document resource names ( `references` , one entry per cited chunk, which may contain duplicate `documents/...` names when multiple chunks from the same page are cited). Always cite the unique authoritative source document names from `references` ( `documents/...` ) in your final response to the user. Call `get_documents(names=["documents/..."])` with unique document names from `references` to fetch the entire document content if needed.
 
@@ -49,9 +49,9 @@ Request message for `AnswerQuery` .
 }
 ```
 
-| Fields  |                                         |
-|---------|-----------------------------------------|
-| `query` | `string` Required. The query to answer. |
+| Fields  |                                                                                   |
+|---------|-----------------------------------------------------------------------------------|
+| `query` | `string` Required. The query to answer. Must not exceed 2,000 Unicode characters. |
 
 ## Output Schema
 

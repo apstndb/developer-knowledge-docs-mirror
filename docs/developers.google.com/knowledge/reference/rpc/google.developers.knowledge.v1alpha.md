@@ -159,7 +159,7 @@ Request message for [`DeveloperKnowledge.AnswerQuery`](https://developers.google
 <tr class="odd">
 <td><code>query</code></td>
 <td><p><code>string</code></p>
-<p>Required. The query to answer.</p></td>
+<p>Required. The query to answer. The query must not exceed 2,000 Unicode characters; values longer than 2,000 Unicode characters will result in an <code>INVALID_ARGUMENT</code> error.</p></td>
 </tr>
 <tr class="even">
 <td><code>filter</code></td>
@@ -170,10 +170,15 @@ Request message for [`DeveloperKnowledge.AnswerQuery`](https://developers.google
 <li><code>content_length_bytes</code> (INTEGER): The length of the <code>Document.content</code> field in bytes.</li>
 <li><code>data_source</code> (STRING): The source of the document, e.g. <code>docs.cloud.google.com</code> . See <a href="https://developers.google.com/knowledge/reference/corpus-reference">https://developers.google.com/knowledge/reference/corpus-reference</a> for the complete list of data sources in the corpus.</li>
 <li><code>update_time</code> (TIMESTAMP): The timestamp of when the document was last meaningfully updated. A meaningful update is one that changes document's markdown content or metadata.</li>
-<li><code>uri</code> (STRING): The document URI, e.g. <code>https://docs.cloud.google.com/bigquery/docs/tables</code> .</li>
+<li><code>uri</code> (STRING): The document URI, e.g. <code>https://docs.cloud.google.com/bigquery/docs/tables</code> or <code>https://docs.cloud.google.com/bigquery/*</code> .</li>
 </ul>
 <p>INTEGER fields support <code>=</code> , <code>&lt;</code> , <code>&lt;=</code> , <code>&gt;</code> , and <code>&gt;=</code> operators.</p>
-<p>STRING fields support <code>=</code> (equals) and <code>!=</code> (not equals) operators for <strong>exact match</strong> on the whole string. Partial match, prefix match, and regexp match are not supported.</p>
+<p>STRING fields support <code>=</code> (equals) and <code>!=</code> (not equals) operators for <strong>exact match</strong> on the whole string. The <code>uri</code> field also supports <code>*</code> wildcards, as described below:</p>
+<ul>
+<li>Each dot-separated label in the hostname can be either a literal or a single <code>*</code> (e.g. <code>uri = "https://*.google.com/bigquery/*"</code> or <code>uri = "https://*/bigquery/*"</code> ), where <code>*</code> matches zero or more labels. Prefix wildcards are not supported for hostnames.</li>
+<li>Each path segment can be either a literal, a single <code>*</code> , or a prefix followed by a <code>*</code> , to a limit of 12 prefix characters (e.g. <code>uri = "https://docs.cloud.google.com/bigquery/*"</code> or <code>uri = "https://docs.cloud.google.com/*/*/reference/*"</code> or <code>uri = "https://docs.cloud.google.com/*/docs/release-notes"</code> or <code>uri = "https://docs.cloud.google.com/big*/*"</code> ), where <code>/*/</code> matches a single path segment at that position and a trailing <code>/*</code> matches zero or more additional path segments.</li>
+<li>Wildcard <code>uri</code> filters support up to five path segments before a trailing <code>/*</code> , or four without a trailing <code>/*</code> .</li>
+</ul>
 <p>TIMESTAMP fields support <code>=</code> , <code>&lt;</code> , <code>&lt;=</code> , <code>&gt;</code> , and <code>&gt;=</code> operators. Timestamps must be in RFC-3339 format, e.g., <code>"2025-01-01T00:00:00Z"</code> .</p>
 <p>You can combine expressions using <code>AND</code> , <code>OR</code> , and <code>NOT</code> (or <code>-</code> ) logical operators. <code>OR</code> has higher precedence than <code>AND</code> . Use parentheses for explicit precedence grouping.</p>
 <p>Examples:</p>
@@ -184,6 +189,10 @@ Request message for [`DeveloperKnowledge.AnswerQuery`](https://developers.google
 <li><code>update_time &lt; "2024-01-01T00:00:00Z"</code></li>
 <li><code>update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source = "developer.chrome.com" OR data_source = "web.dev")</code></li>
 <li><code>uri = "https://docs.cloud.google.com/release-notes"</code></li>
+<li><code>uri = "https://docs.cloud.google.com/bigquery/*"</code></li>
+<li><code>uri != "https://docs.cloud.google.com/bigquery/*"</code></li>
+<li><code>uri = "https://docs.cloud.google.com/*/*/reference/*"</code></li>
+<li><code>uri = "https://*.google.com/big*/*"</code></li>
 </ul>
 <p>The <code>filter</code> string must not exceed 500 characters; values longer than 500 characters will result in an <code>INVALID_ARGUMENT</code> error.</p></td>
 </tr>
@@ -342,10 +351,15 @@ Request message for [`DeveloperKnowledge.SearchDocumentChunks`](https://develope
 <li><code>content_length_bytes</code> (INTEGER): The length of the <code>Document.content</code> field in bytes.</li>
 <li><code>data_source</code> (STRING): The source of the document, e.g. <code>docs.cloud.google.com</code> . See <a href="https://developers.google.com/knowledge/reference/corpus-reference">https://developers.google.com/knowledge/reference/corpus-reference</a> for the complete list of data sources in the corpus.</li>
 <li><code>update_time</code> (TIMESTAMP): The timestamp of when the document was last meaningfully updated. A meaningful update is one that changes document's markdown content or metadata.</li>
-<li><code>uri</code> (STRING): The document URI, e.g. <code>https://docs.cloud.google.com/bigquery/docs/tables</code> .</li>
+<li><code>uri</code> (STRING): The document URI, e.g. <code>https://docs.cloud.google.com/bigquery/docs/tables</code> or <code>https://docs.cloud.google.com/bigquery/*</code> .</li>
 </ul>
 <p>INTEGER fields support <code>=</code> , <code>&lt;</code> , <code>&lt;=</code> , <code>&gt;</code> , and <code>&gt;=</code> operators.</p>
-<p>STRING fields support <code>=</code> (equals) and <code>!=</code> (not equals) operators for <strong>exact match</strong> on the whole string. Partial match, prefix match, and regexp match are not supported.</p>
+<p>STRING fields support <code>=</code> (equals) and <code>!=</code> (not equals) operators for <strong>exact match</strong> on the whole string. The <code>uri</code> field also supports <code>*</code> wildcards, as described below:</p>
+<ul>
+<li>Each dot-separated label in the hostname can be either a literal or a single <code>*</code> (e.g. <code>uri = "https://*.google.com/bigquery/*"</code> or <code>uri = "https://*/bigquery/*"</code> ), where <code>*</code> matches zero or more labels. Prefix wildcards are not supported for hostnames.</li>
+<li>Each path segment can be either a literal, a single <code>*</code> , or a prefix followed by a <code>*</code> , to a limit of 12 prefix characters (e.g. <code>uri = "https://docs.cloud.google.com/bigquery/*"</code> or <code>uri = "https://docs.cloud.google.com/*/*/reference/*"</code> or <code>uri = "https://docs.cloud.google.com/*/docs/release-notes"</code> or <code>uri = "https://docs.cloud.google.com/big*/*"</code> ), where <code>/*/</code> matches a single path segment at that position and a trailing <code>/*</code> matches zero or more additional path segments.</li>
+<li>Wildcard <code>uri</code> filters support up to five path segments before a trailing <code>/*</code> , or four without a trailing <code>/*</code> .</li>
+</ul>
 <p>TIMESTAMP fields support <code>=</code> , <code>&lt;</code> , <code>&lt;=</code> , <code>&gt;</code> , and <code>&gt;=</code> operators. Timestamps must be in RFC-3339 format, e.g., <code>"2025-01-01T00:00:00Z"</code> .</p>
 <p>Note: Field names must be in <code>snake_case</code> (e.g., <code>data_source</code> ). Values on the right-hand side of filtering expressions must be string literals enclosed in double quotes (e.g., <code>"docs.cloud.google.com"</code> ).</p>
 <p>You can combine expressions using <code>AND</code> , <code>OR</code> , and <code>NOT</code> (or <code>-</code> ) logical operators. <code>OR</code> has higher precedence than <code>AND</code> . Use parentheses for explicit precedence grouping.</p>
@@ -357,6 +371,10 @@ Request message for [`DeveloperKnowledge.SearchDocumentChunks`](https://develope
 <li><code>update_time &lt; "2024-01-01T00:00:00Z"</code></li>
 <li><code>update_time &gt;= "2025-01-22T00:00:00Z" AND (data_source = "developer.chrome.com" OR data_source = "web.dev")</code></li>
 <li><code>uri = "https://docs.cloud.google.com/release-notes"</code></li>
+<li><code>uri = "https://docs.cloud.google.com/bigquery/*"</code></li>
+<li><code>uri != "https://docs.cloud.google.com/bigquery/*"</code></li>
+<li><code>uri = "https://docs.cloud.google.com/*/*/reference/*"</code></li>
+<li><code>uri = "https://*.google.com/big*/*"</code></li>
 </ul>
 <p>The <code>filter</code> string must not exceed 500 characters; values longer than 500 characters will result in an <code>INVALID_ARGUMENT</code> error.</p></td>
 </tr>

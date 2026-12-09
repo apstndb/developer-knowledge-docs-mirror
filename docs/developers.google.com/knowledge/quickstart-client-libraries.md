@@ -14,7 +14,7 @@ Before you start using the Developer Knowledge API client libraries, complete th
 
 ### Enable the API
 
-1.  Open the [Developer Knowledge API page](https://console.cloud.google.com/start/api?id=developerknowledge.googleapis.com) in the Google APIs library.
+1.  Open the [Developer Knowledge API page](https://console.cloud.google.com/apis/library/developerknowledge.googleapis.com) in the Google APIs library.
 2.  Check that you have the correct project selected in which you intend to use the API.
 3.  Click **Enable** . No specific IAM roles are required to enable or use the API.
 
