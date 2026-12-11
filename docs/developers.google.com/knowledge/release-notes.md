@@ -12,6 +12,12 @@ This page provides information about updates to the Developer Knowledge API and 
 
 - `AnswerQuery` and `SearchDocumentChunks` now support `*` wildcards when filtering on the `uri` field. For more information, see [Filter search results](https://developers.google.com/knowledge/search-retrieve#filter-results) and the reference for [`AnswerQueryRequest.filter`](https://developers.google.com/knowledge/reference/rest/v1/TopLevel/answerQuery#body.request_body.FIELDS.filter) and [`SearchDocumentChunksRequest.filter`](https://developers.google.com/knowledge/reference/rest/v1/documents/searchDocumentChunks#body.QUERY_PARAMETERS.filter) .
 
+## November 24, 2026
+
+- The `ai.google.dev` domain has been removed from the corpus because it has been deprecated and its documentation has migrated. Gemini API documentation is now available under `aistudio.google.com` .
+
+  See the full list of supported domains in the [Corpus Reference](https://developers.google.com/knowledge/reference/corpus-reference) .
+
 ## November 18, 2026
 
 - The following domain is now included in the corpus:
@@ -25,6 +31,14 @@ This page provides information about updates to the Developer Knowledge API and 
 - The following domain is now included in the corpus:
 
   - [source.android.com](https://source.android.com)
+
+  See the full list of supported domains in the [Corpus Reference](https://developers.google.com/knowledge/reference/corpus-reference) .
+
+## November 3, 2026
+
+- The following domain is now included in the corpus:
+
+  - [aistudio.google.com](https://aistudio.google.com) (Gemini API documentation, migrated from `ai.google.dev` )
 
   See the full list of supported domains in the [Corpus Reference](https://developers.google.com/knowledge/reference/corpus-reference) .
 

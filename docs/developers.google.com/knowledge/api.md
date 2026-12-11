@@ -6,28 +6,29 @@ description: The Developer Knowledge API and MCP server provide access to Google
 data_source: developers.google.com
 ---
 
-The Developer Knowledge API provides programmatic access to Google's public developer documentation, enabling you to integrate this knowledge base into your own applications and workflows.
+The Developer Knowledge API provides programmatic access to Google's public developer documentation, letting you integrate this knowledge base into your own applications and workflows.
 
 ## Overview
 
-The Developer Knowledge API is designed to be the canonical source for machine-readable access to Google's developer documentation. It offers functions to search and retrieve documents, and answer queries:
+Use the Developer Knowledge API to access machine-readable Google developer documentation. The API provides methods to search and retrieve documents, and answer queries:
 
-- [`SearchDocumentChunks`](https://developers.google.com/knowledge/reference/rest/v1/documents/searchDocumentChunks) to find relevant page URIs and content snippets based on a query.
-- [`GetDocument`](https://developers.google.com/knowledge/reference/rest/v1/documents/get) or [`BatchGetDocuments`](https://developers.google.com/knowledge/reference/rest/v1/documents/batchGet) to fetch the full content of the search result(s).
-- [`AnswerQuery`](https://developers.google.com/knowledge/reference/rest/v1/TopLevel/answerQuery) to generate answers to queries drawn from the documentation corpus.
+- The [`documents.searchDocumentChunks`](https://developers.google.com/knowledge/reference/rest/v1/documents/searchDocumentChunks) method returns relevant page URIs and content snippets based on a query.
+- The [`documents.get`](https://developers.google.com/knowledge/reference/rest/v1/documents/get) and [`documents.batchGet`](https://developers.google.com/knowledge/reference/rest/v1/documents/batchGet) methods retrieve the full Markdown content of one or more documents.
+- The [`answerQuery`](https://developers.google.com/knowledge/reference/rest/v1/TopLevel/answerQuery) method generates answers grounded in the documentation corpus with source citations.
 
-The Developer Knowledge API supports searching and retrieving documentation pages as unstructured Markdown content. The corpus of searchable content is listed in the [Corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) .
+The Developer Knowledge API supports searching and retrieving documentation pages as unstructured Markdown content. To view the documentation sources included in the corpus, see the [Corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) .
 
 ### Ways to use Developer Knowledge
 
-You can access Developer Knowledge through the following surfaces depending on your workflow:
+You can access Developer Knowledge through the following surfaces depending on your workflow and application architecture:
 
-- **[REST API](https://developers.google.com/knowledge/quickstart) and [RPC API](https://developers.google.com/knowledge/reference/rpc)** : call the HTTP or gRPC endpoints directly. Refer to the [REST reference](https://developers.google.com/knowledge/reference/rest) and [RPC reference](https://developers.google.com/knowledge/reference/rpc) for method specifications.
-- **[Client libraries](https://developers.google.com/knowledge/quickstart-client-libraries)** : integrate the Developer Knowledge API into your applications using official client libraries for C#, Go, Java, Node.js and TypeScript, PHP, Python, and Ruby.
-- **[Google Cloud CLI](https://developers.google.com/knowledge/quickstart-gcloud)** ( `gcloud` ): run [`gcloud developer-knowledge` commands](https://docs.cloud.google.com/sdk/gcloud/reference/developer-knowledge) from your terminal to search document chunks, fetch Markdown content, and generate answers.
-- **[Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp)** : connect your AI coding assistant or agent to Google's documentation using Model Context Protocol (MCP) tools ( `search_documents` , `get_documents` , and `answer_query` ). Refer to the [MCP reference](https://developers.google.com/knowledge/reference/mcp) .
+- **Developer Knowledge MCP server:** connect AI agents, integrated development environment (IDE) assistants, and developer tools to the Model Context Protocol (MCP) server at `https://developerknowledge.googleapis.com/mcp` for dynamic tool-based retrieval ( `search_documents` , `get_documents` , and `answer_query` ). For setup and client configuration, see [Connect to the Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp) . For tool definitions and parameters, see the [MCP reference](https://developers.google.com/knowledge/reference/mcp) .
+- **REST API:** execute HTTP requests, such as `POST /v1:answerQuery` and `GET /v1/documents:searchDocumentChunks` , by using an API key or OAuth 2.0 and Application Default Credentials. To get started, follow [Get started with the Developer Knowledge API](https://developers.google.com/knowledge/quickstart) . For step-by-step examples, see [Search and retrieve documents](https://developers.google.com/knowledge/search-retrieve) and [Generate answers from documentation](https://developers.google.com/knowledge/answer-query) . For endpoint specifications and parameters, see the [REST reference](https://developers.google.com/knowledge/reference/rest) .
+- **gRPC API:** integrate high-throughput gRPC services by using the `google.developers.knowledge.v1.DeveloperKnowledge` service definition. For service definitions and method specifications, see the [RPC reference](https://developers.google.com/knowledge/reference/rpc) .
+- **Client libraries:** integrate the Developer Knowledge API into your applications by using idiomatic Google Cloud client libraries for C#, Go, Java, Node.js and TypeScript, PHP, Python, and Ruby. For code samples, see [Use client libraries with the Developer Knowledge API](https://developers.google.com/knowledge/quickstart-client-libraries) . For installation instructions, see [Developer Knowledge API client libraries](https://developers.google.com/knowledge/client-libraries) .
+- **Google Cloud CLI:** run `gcloud developer-knowledge` commands from your terminal to search document chunks, fetch Markdown content, and generate answers, and use `gcloud` commands to manage API services and configure authentication. For setup and examples, see [Use the gcloud CLI with the Developer Knowledge API](https://developers.google.com/knowledge/quickstart-gcloud) . For command definitions and parameters, see the [`gcloud developer-knowledge` reference](https://docs.cloud.google.com/sdk/gcloud/reference/developer-knowledge) .
 
-> **Tip:** If you're using an AI coding assistant, install the [`retrieving-developer-knowledge`](https://github.com/google/skills/tree/main/skills/developers/retrieving-developer-knowledge) agent skill by running `npx skills add google/skills --skill retrieving-developer-knowledge` . This skill gives your assistant built-in instructions on which Developer Knowledge MCP server tool to pick, how to handle errors, and how to call the REST API with `curl` if the MCP server isn't available. To learn more, check out [Use the Developer Knowledge agent skill](https://developers.google.com/knowledge/mcp#agent-skill) .
+> **Tip:** If you're using an AI coding assistant, install the [`retrieving-developer-knowledge`](https://github.com/google/skills/tree/main/skills/developers/retrieving-developer-knowledge) agent skill by running `npx skills add google/skills --skill retrieving-developer-knowledge` . This skill gives your assistant built-in instructions on which Developer Knowledge MCP server tool to pick, how to handle errors, and how to call the REST API with `curl` if the MCP server isn't available. To learn more, see [Use the Developer Knowledge agent skill](https://developers.google.com/knowledge/mcp#agent-skill) .
 
 ### Choose between the API and the MCP server
 
@@ -42,6 +43,18 @@ The Developer Knowledge API and the Developer Knowledge MCP server are designed 
   - You want to connect an AI coding assistant or agent without writing custom tool definitions and descriptions.
   - You want automatic updates as the Developer Knowledge MCP server adds new capabilities.
   - You don't need custom metadata filtering on search results.
+
+## Use cases
+
+Common use cases for the Developer Knowledge API include the following:
+
+- **Retrieval-Augmented Generation (RAG) pipelines:** use the Developer Knowledge API as a retrieval mechanism in your custom RAG workflows. By querying the API through REST or client libraries, your application can fetch up-to-date documentation chunks to provide context for model responses.
+
+- **AI agent context:** connect IDE assistants, AI bots, and plugins to the Developer Knowledge MCP server or use agent skills, such as the open-source [Retrieving Developer Knowledge skill](https://github.com/google/skills/tree/main/skills/developers/retrieving-developer-knowledge) , with built-in REST fallback to dynamically inject architectural guidelines, API references, and code snippets into your agent's context window.
+
+  **Agent quota management and search fallback:** generative synthesis with `answerQuery` consumes large language model quota and has stricter rate limits than semantic search. When building AI agents, configure them to catch `429 Resource Exhausted` errors on `answerQuery` and automatically fall back to [`documents.searchDocumentChunks`](https://developers.google.com/knowledge/reference/rest/v1/documents/searchDocumentChunks) . The agent can then retrieve raw Markdown snippets and synthesize answers locally without interrupting user workflows. For retry strategies and quota management best practices, see [Error handling, rate limiting, and quota management](https://developers.google.com/knowledge/error-handling-and-limits) .
+
+- **Interactive doc search:** build enhanced, semantic search interfaces and developer portals over Google documentation repositories, allowing you to query for concepts naturally rather than relying strictly on keyword matching.
 
 ## Enable the API
 
@@ -88,11 +101,11 @@ For Python, Node.js, Go, and Java applications, the official client libraries ha
 
 ## Included documentation
 
-Refer to [Corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) for information about which documents are searched by the API.
+To find out what documentation you can search and retrieve, see the [Corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) .
 
 The Developer Knowledge API aims to provide access to the latest Google developer documentation. Our goal is to re-index content within 48 hours of publication so that new or updated documentation is available within 2 business days.
 
 ## Known limitations
 
-- **Markdown Quality:** The Markdown is generated from the source HTML. There might be some discrepancies or formatting issues.
-- **Content Scope:** Only public pages on the [Corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) are included. Content from other sources like GitHub, OSS sites, blogs, or YouTube is not included.
+- **Markdown quality:** the API generates Markdown from source HTML, which might produce minor formatting discrepancies.
+- **Content scope:** the corpus includes only public documentation pages listed in the [Corpus reference](https://developers.google.com/knowledge/reference/corpus-reference) . The corpus doesn't include content from external sources such as GitHub repositories, open-source project sites, blogs, or video platforms.
