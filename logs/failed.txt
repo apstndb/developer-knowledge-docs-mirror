@@ -1,1 +1,15 @@
-
+200 https://cloud.google.com/sdk/gcloud/reference/alpha/developer-knowledge
+200 https://cloud.google.com/sdk/gcloud/reference/alpha/developer-knowledge/answer-query
+200 https://cloud.google.com/sdk/gcloud/reference/alpha/developer-knowledge/documents/describe
+200 https://cloud.google.com/sdk/gcloud/reference/alpha/developer-knowledge/documents/search-chunks
+200 https://cloud.google.com/sdk/gcloud/reference/beta/developer-knowledge
+200 https://cloud.google.com/sdk/gcloud/reference/beta/developer-knowledge/answer-query
+200 https://cloud.google.com/sdk/gcloud/reference/beta/developer-knowledge/documents/describe
+200 https://cloud.google.com/sdk/gcloud/reference/beta/developer-knowledge/documents/search-chunks
+200 https://cloud.google.com/sdk/gcloud/reference/developer-knowledge
+200 https://cloud.google.com/sdk/gcloud/reference/developer-knowledge/answer-query
+200 https://cloud.google.com/sdk/gcloud/reference/developer-knowledge/documents/describe
+200 https://cloud.google.com/sdk/gcloud/reference/developer-knowledge/documents/search-chunks
+200 https://developers.google.com/knowledge
+404 https://developers.google.com/knowledge/reference/rest/v1/TopLevel
+404 https://developers.google.com/knowledge/reference/rest/v1alpha/TopLevel
