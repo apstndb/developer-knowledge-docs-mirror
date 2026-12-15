@@ -86,7 +86,7 @@ When authenticating with OAuth 2.0 or service accounts, the Developer Knowledge 
 
 To authenticate direct REST requests with a service account or OAuth 2.0 access token, pass the token in the `Authorization: Bearer` header and specify your billing project in `X-Goog-User-Project` :
 
-```
+```bash
 export ACCESS_TOKEN=$(gcloud auth print-access-token)
 curl -X POST "https://developerknowledge.googleapis.com/v1:answerQuery" \
   -H "Authorization: Bearer $ACCESS_TOKEN" \

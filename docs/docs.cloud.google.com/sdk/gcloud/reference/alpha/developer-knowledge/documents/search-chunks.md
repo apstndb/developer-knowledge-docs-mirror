@@ -24,19 +24,19 @@ EXAMPLES
 
 To search for document chunks answering a query:
 
-```
+```bash
 gcloud alpha developer-knowledge documents search-chunks --query="How to create a Cloud Storage bucket?"
 ```
 
 To search for document chunks filtered by data source:
 
-```
+```bash
 gcloud alpha developer-knowledge documents search-chunks --query="Cloud Functions deployment" --query-filter='data_source = "docs.cloud.google.com"'
 ```
 
 To search with custom pagination:
 
-```
+```bash
 gcloud alpha developer-knowledge documents search-chunks --query="Compute Engine instances" --page-size=10 --limit=20
 ```
 
@@ -82,10 +82,10 @@ NOTES
 
 This command is currently in alpha and might change without notice. If this command fails with API permission errors despite specifying the correct project, you might be trying to access an API with an invitation-only early access allowlist. These variants are also available:
 
-```
+```bash
 gcloud developer-knowledge documents search-chunks
 ```
 
-```
+```bash
 gcloud beta developer-knowledge documents search-chunks
 ```

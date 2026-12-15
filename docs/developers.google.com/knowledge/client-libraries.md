@@ -20,7 +20,7 @@ Select your programming language to install the official Developer Knowledge API
 
 Add the NuGet package to your .NET project:
 
-```
+```bash
 dotnet add package Google.Developers.DeveloperKnowledge.V1
 ```
 
@@ -30,7 +30,7 @@ To learn more, refer to [Setting up a C# development environment](https://cloud.
 
 Add the module to your Go project:
 
-```
+```bash
 go get cloud.google.com/go/developerknowledge/apiv1
 ```
 
@@ -40,7 +40,7 @@ To learn more, refer to [Setting up a Go development environment](https://cloud.
 
 If you use Maven, add the following dependency to your `pom.xml` file:
 
-```
+```xml
 <dependency>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-developer-knowledge</artifactId>
@@ -50,7 +50,7 @@ If you use Maven, add the following dependency to your `pom.xml` file:
 
 If you use Gradle, add the following dependency to your `build.gradle` file:
 
-```
+```groovy
 implementation 'com.google.cloud:google-cloud-developer-knowledge:0.6.0'
 ```
 
@@ -60,7 +60,7 @@ To learn more, refer to [Setting up a Java development environment](https://clou
 
 Install the package using `npm` :
 
-```
+```bash
 npm install @google/developer-knowledge
 ```
 
@@ -70,7 +70,7 @@ To learn more, refer to [Setting up a Node.js development environment](https://c
 
 Install the package using Composer:
 
-```
+```bash
 composer require google/developer-knowledge
 ```
 
@@ -80,7 +80,7 @@ To learn more, refer to [Using PHP on Google Cloud](https://cloud.google.com/php
 
 Install the package using `pip` :
 
-```
+```bash
 pip install --upgrade google-developer-knowledge
 ```
 
@@ -90,7 +90,7 @@ To learn more, refer to [Setting up a Python development environment](https://cl
 
 Install the gem:
 
-```
+```bash
 gem install google-developers-developer_knowledge
 ```
 
@@ -115,7 +115,7 @@ For a local development environment, you can set up ADC with the credentials ass
 
 2.  Create local authentication credentials for your Google Account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 

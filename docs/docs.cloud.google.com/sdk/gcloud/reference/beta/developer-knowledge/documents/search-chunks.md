@@ -24,19 +24,19 @@ EXAMPLES
 
 To search for document chunks answering a query:
 
-```
+```bash
 gcloud beta developer-knowledge documents search-chunks --query="How to create a Cloud Storage bucket?"
 ```
 
 To search for document chunks filtered by data source:
 
-```
+```bash
 gcloud beta developer-knowledge documents search-chunks --query="Cloud Functions deployment" --query-filter='data_source = "docs.cloud.google.com"'
 ```
 
 To search with custom pagination:
 
-```
+```bash
 gcloud beta developer-knowledge documents search-chunks --query="Compute Engine instances" --page-size=10 --limit=20
 ```
 
@@ -82,10 +82,10 @@ NOTES
 
 This command is currently in beta and might change without notice. These variants are also available:
 
-```
+```bash
 gcloud developer-knowledge documents search-chunks
 ```
 
-```
+```bash
 gcloud alpha developer-knowledge documents search-chunks
 ```

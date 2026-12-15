@@ -18,7 +18,7 @@ The following code sample shows how to use `curl` to call the `answer_query` MCP
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://developerknowledge.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

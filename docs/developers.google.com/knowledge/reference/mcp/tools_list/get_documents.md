@@ -14,7 +14,7 @@ The following code sample shows how to use `curl` to call the `get_documents` MC
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://developerknowledge.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

@@ -58,7 +58,7 @@ The developerknowledge.googleapis.com MCP server has the following tools:
 <li><p>Gemini CLI: geminicli.com</p></li>
 <li><p>Genkit: genkit.dev</p></li>
 <li><p>Go: go.dev</p></li>
-<li><p>Google AI: ai.google.dev</p></li>
+<li><p>Google AI Studio: aistudio.google.com</p></li>
 <li><p>Google Antigravity: antigravity.google</p></li>
 <li><p>Google Cloud: cloud.google.com &amp; docs.cloud.google.com</p></li>
 <li><p>Google Developers, Ads, Search, Google Maps, Youtube: developers.google.com</p></li>
@@ -90,7 +90,7 @@ To get the MCP tool specifications for all tools in an MCP server, use the `tool
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://developerknowledge.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

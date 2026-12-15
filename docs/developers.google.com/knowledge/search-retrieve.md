@@ -55,7 +55,7 @@ curl "https://developerknowledge.googleapis.com/v1/documents:searchDocumentChunk
 
 The output is similar to the following:
 
-```
+```json
 {
   "results": [
     {
@@ -114,7 +114,7 @@ gcloud developer-knowledge documents search-chunks \
 
     If additional results are available, the response includes a `nextPageToken` :
 
-    ```
+    ```json
     {
       "results": [
         {
@@ -436,7 +436,7 @@ To further limit response payloads to specific fields, use the standard Google A
 
 To retrieve only the `title` , `uri` , and `updateTime` fields of a document:
 
-```
+```bash
 curl "https://developerknowledge.googleapis.com/v1/documents/docs.cloud.google.com/storage/docs/creating-buckets?fields=title,uri,updateTime&key=$DEVELOPERKNOWLEDGE_API_KEY"
 ```
 
@@ -444,7 +444,7 @@ curl "https://developerknowledge.googleapis.com/v1/documents/docs.cloud.google.c
 
 To retrieve only specific fields for each document in a batch:
 
-```
+```bash
 curl "https://developerknowledge.googleapis.com/v1/documents:batchGet?names=documents/docs.cloud.google.com/storage/docs/creating-buckets&fields=documents(name,title,uri)&key=$DEVELOPERKNOWLEDGE_API_KEY"
 ```
 
@@ -452,7 +452,7 @@ curl "https://developerknowledge.googleapis.com/v1/documents:batchGet?names=docu
 
 To return only the chunk `id` and `content` , parent document `title` and `uri` , and the `nextPageToken` from a search:
 
-```
+```bash
 curl "https://developerknowledge.googleapis.com/v1/documents:searchDocumentChunks?query=BigQuery&fields=results(id,content,document(title,uri)),nextPageToken&key=$DEVELOPERKNOWLEDGE_API_KEY"
 ```
 

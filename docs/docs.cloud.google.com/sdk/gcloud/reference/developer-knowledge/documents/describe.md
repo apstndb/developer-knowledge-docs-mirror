@@ -22,19 +22,19 @@ EXAMPLES
 
 To retrieve the full Markdown content along with the metadata of a document, run:
 
-```
+```bash
 gcloud developer-knowledge documents describe documents/docs.cloud.google.com/storage/docs/creating-buckets
 ```
 
 To retrieve only the basic metadata (like title and data source) of a specific document, run:
 
-```
+```bash
 gcloud developer-knowledge documents describe documents/docs.cloud.google.com/storage/docs/creating-buckets --view=basic
 ```
 
 To retrieve the complete document record, including all available backend fields, metadata, and full Markdown content, run:
 
-```
+```bash
 gcloud developer-knowledge documents describe documents/docs.cloud.google.com/storage/docs/creating-buckets --view=full
 ```
 
@@ -71,10 +71,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha developer-knowledge documents describe
 ```
 
-```
+```bash
 gcloud beta developer-knowledge documents describe
 ```

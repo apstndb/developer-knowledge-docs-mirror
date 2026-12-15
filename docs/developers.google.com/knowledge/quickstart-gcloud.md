@@ -79,7 +79,7 @@ To ask a question and generate an answer, complete the following steps:
 
 2.  Confirm that the command returns a generated answer and source references in YAML format:
 
-    ```
+    ```yaml
     answer:
       answerText: |-
         To create a Cloud Storage bucket, you can use the Google Cloud console,
@@ -125,7 +125,7 @@ To search for document chunks, complete the following steps:
 
 2.  Confirm that the command returns a list of matching document chunks in YAML format:
 
-    ```
+    ```yaml
     ---
     content: |-
       This document shows you how to create a Cloud Storage
@@ -169,7 +169,7 @@ Run the [`gcloud developer-knowledge documents describe` command](https://docs.c
 
 2.  Confirm that the command returns the metadata and full Markdown content of the document:
 
-    ```
+    ```yaml
     content: |
       This document shows you how to create a Cloud Storage [bucket](https://docs.cloud.google.com/storage/docs/buckets). If not otherwise specified in your request, buckets are
       created in the [`US` multi-region](https://docs.cloud.google.com/storage/docs/locations)

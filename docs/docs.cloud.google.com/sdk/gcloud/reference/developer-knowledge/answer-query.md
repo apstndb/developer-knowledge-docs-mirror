@@ -22,13 +22,13 @@ EXAMPLES
 
 To answer a question using grounded generation:
 
-```
+```bash
 gcloud developer-knowledge answer-query --query="What is the difference between a global and regional load balancer?"
 ```
 
 To answer a question with corpus filtering:
 
-```
+```bash
 gcloud developer-knowledge answer-query --query="How do I deploy a Cloud Run function?" --query-filter='data_source = "docs.cloud.google.com"'
 ```
 
@@ -60,10 +60,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha developer-knowledge answer-query
 ```
 
-```
+```bash
 gcloud beta developer-knowledge answer-query
 ```

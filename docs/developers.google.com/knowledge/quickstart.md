@@ -43,7 +43,7 @@ Once you have your Developer Knowledge API key, you can start using the API. The
 
 1.  Save your Developer Knowledge API key to an environment variable:
 
-    ```
+    ```bash
     export DEVELOPERKNOWLEDGE_API_KEY="YOUR_API_KEY"
     ```
 
@@ -51,7 +51,7 @@ Once you have your Developer Knowledge API key, you can start using the API. The
 
 2.  Use `curl` to call the `AnswerQuery` endpoint:
 
-    ```
+    ```bash
     curl -X POST "https://developerknowledge.googleapis.com/v1:answerQuery?key=$DEVELOPERKNOWLEDGE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{"query": "How do I create a BigQuery dataset?"}'
@@ -65,7 +65,7 @@ If you want to find specific documentation snippets rather than a generated answ
 
 Use `curl` to call the `SearchDocumentChunks` endpoint:
 
-```
+```bash
 curl "https://developerknowledge.googleapis.com/v1/documents:searchDocumentChunks?query=BigQuery&key=$DEVELOPERKNOWLEDGE_API_KEY"
 ```
 
@@ -77,11 +77,11 @@ The response from `searchDocumentChunks` contains a list of document chunks. Eac
 
 To retrieve a document, copy the `parent` field from one of the chunks returned by `searchDocumentChunks` and save it to an environment variable, then use `curl` to call the `GetDocument` endpoint:
 
-```
+```bash
 export DOC_NAME="PARENT_FIELD_FROM_SEARCH"
 ```
 
-```
+```bash
 curl "https://developerknowledge.googleapis.com/v1/$DOC_NAME?key=$DEVELOPERKNOWLEDGE_API_KEY"
 ```
 

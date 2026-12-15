@@ -35,7 +35,7 @@ Select your programming language to install the MCP client SDK:
 
 This guide uses version 2 of the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) , which requires Python 3.10 or later. Version 1.x of the SDK uses different class and function names, so these examples don't work with it:
 
-```
+```bash
 pip install --upgrade "mcp>=2"
 ```
 
@@ -43,7 +43,7 @@ pip install --upgrade "mcp>=2"
 
 This guide uses the [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) with Node.js 18 or later:
 
-```
+```bash
 npm install @modelcontextprotocol/sdk
 ```
 
@@ -51,7 +51,7 @@ npm install @modelcontextprotocol/sdk
 
 To avoid hardcoding your API key in source code, store it in an environment variable. Replace ` YOUR_API_KEY ` with your API key:
 
-```
+```bash
 export DEVELOPERKNOWLEDGE_API_KEY="YOUR_API_KEY"
 ```
 
@@ -69,7 +69,7 @@ The following example connects to the server and lists the available tools:
 
 ### Python
 
-```
+```python
 import asyncio
 import os
 
@@ -97,7 +97,7 @@ if __name__ == "__main__":
 
 ### TypeScript
 
-```
+```typescript
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import {
   StreamableHTTPClientTransport,
@@ -140,7 +140,7 @@ Call `search_documents` with a `query` string to retrieve the most relevant docu
 
 ### Python
 
-```
+```python
 search = await client.call_tool(
     "search_documents",
     {"query": "How do I create a Cloud Storage bucket?"},
@@ -152,7 +152,7 @@ for chunk in results[:3]:
 
 ### TypeScript
 
-```
+```typescript
 const search = await client.callTool({
   name: 'search_documents',
   arguments: { query: 'How do I create a Cloud Storage bucket?' },
@@ -171,7 +171,7 @@ If a chunk doesn't contain enough context, pass one or more `parent` values to `
 
 ### Python
 
-```
+```python
 names = list(dict.fromkeys(chunk["parent"] for chunk in results[:3]))
 get = await client.call_tool("get_documents", {"names": names})
 for document in get.structured_content["documents"]:
@@ -181,7 +181,7 @@ for document in get.structured_content["documents"]:
 
 ### TypeScript
 
-```
+```typescript
 const names = [...new Set(results.slice(0, 3).map((c) => c.parent))];
 const get = await client.callTool({
   name: 'get_documents',
@@ -209,7 +209,7 @@ Call `answer_query` to generate an answer grounded in the [Developer Knowledge c
 
 ### Python
 
-```
+```python
 answer = await client.call_tool(
     "answer_query",
     {"query": "How do I create a Cloud Storage bucket?"},
@@ -221,7 +221,7 @@ for reference in answer.structured_content["references"]:
 
 ### TypeScript
 
-```
+```typescript
 const answer = await client.callTool({
   name: 'answer_query',
   arguments: { query: 'How do I create a Cloud Storage bucket?' },
@@ -251,7 +251,7 @@ Access tokens expire, so long-running clients must refresh them. The following e
 
 2.  Set the `GOOGLE_CLOUD_PROJECT` environment variable to the project that has the Developer Knowledge API enabled. The examples send this project ID in the `X-Goog-User-Project` header:
 
-    ```
+    ```bash
     export GOOGLE_CLOUD_PROJECT="PROJECT_ID"
     ```
 
@@ -259,13 +259,13 @@ Access tokens expire, so long-running clients must refresh them. The following e
 
     ### Python
 
-    ```
+    ```bash
     pip install --upgrade google-auth requests
     ```
 
     ### TypeScript
 
-    ```
+    ```bash
     npm install google-auth-library
     ```
 
@@ -273,7 +273,7 @@ Access tokens expire, so long-running clients must refresh them. The following e
 
     ### Python
 
-    ```
+    ```python
     import os
 
     import google.auth
@@ -319,7 +319,7 @@ Access tokens expire, so long-running clients must refresh them. The following e
 
     ### TypeScript
 
-    ```
+    ```typescript
     import { GoogleAuth } from 'google-auth-library';
     import { Client } from '@modelcontextprotocol/sdk/client/index.js';
     import {
@@ -364,7 +364,7 @@ The following example handles both error types:
 
 ### Python
 
-```
+```python
 from mcp import MCPError
 
 try:
@@ -382,7 +382,7 @@ else:
 
 ### TypeScript
 
-```
+```typescript
 import {
   StreamableHTTPError,
 } from '@modelcontextprotocol/sdk/client/streamableHttp.js';

@@ -42,10 +42,10 @@ NOTES
 
 This command is currently in beta and might change without notice. These variants are also available:
 
-```
+```bash
 gcloud developer-knowledge
 ```
 
-```
+```bash
 gcloud alpha developer-knowledge
 ```

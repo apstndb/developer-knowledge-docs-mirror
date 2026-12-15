@@ -49,7 +49,7 @@ curl -X POST "https://developerknowledge.googleapis.com/v1:answerQuery?key=$DEVE
 
 The response contains the text answer in the `answer.answerText` field, along with `citations` and `references` in the [`answer`](https://developers.google.com/knowledge/reference/rest/v1/TopLevel/answerQuery#answer) object:
 
-```
+```json
 {
   "answer": {
     "answerText": "To create a BigQuery dataset, you can use the Google Cloud console, the bq command-line tool, or the BigQuery client libraries.",
@@ -127,7 +127,7 @@ A single source document in `references` can be cited multiple times across diff
 
 The following JSON snippet illustrates an `answer` object with multiple citations pointing to different documentation references:
 
-```
+```json
 {
   "answer": {
     "answerText": "You can create a BigQuery dataset using the Google Cloud console, the bq command-line tool, or the client libraries. Each dataset is assigned a region or multi-region location when created.",

@@ -66,14 +66,14 @@ You can generate an API key using either the Google Cloud console or the gcloud 
 
 1.  Enable the Developer Knowledge API in your project, replacing ` PROJECT_ID ` with your project ID:
 
-    ```
+    ```bash
     gcloud services enable developerknowledge.googleapis.com \
       --project=PROJECT_ID
     ```
 
 2.  Create an API key:
 
-    ```
+    ```bash
     gcloud services api-keys create \
       --project=PROJECT_ID \
       --display-name="DK API Key"
@@ -86,14 +86,14 @@ You can generate an API key using either the Google Cloud console or the gcloud 
 
 3.  Restrict the key to the Developer Knowledge API to help prevent unauthorized use. Replace ` KEY_NAME ` with the full `name` path copied from the previous step:
 
-    ```
+    ```bash
     gcloud services api-keys update KEY_NAME \
       --api-target=service=developerknowledge.googleapis.com
     ```
 
     > **Important:** If you plan to use this same key for your AI client's general model calls (for example, `GEMINI_API_KEY` ), you must also allow the Generative Language API:
 
-    ```
+    ```bash
     gcloud services api-keys update KEY_NAME \
       --api-target=service=developerknowledge.googleapis.com \
       --api-target=service=generativelanguage.googleapis.com
@@ -112,7 +112,7 @@ Before configuring OAuth or ADC, make sure you have:
 
 Run the following command to enable the Developer Knowledge API in your project:
 
-```
+```bash
 gcloud services enable developerknowledge.googleapis.com \
   --project=PROJECT_ID
 ```
@@ -127,7 +127,7 @@ Google Antigravity has built-in support for ADC and refreshes tokens automatical
 
 1.  Authenticate with your Google Account and set your quota project:
 
-    ```
+    ```bash
     gcloud auth application-default login \
       --project=PROJECT_ID
     ```
@@ -136,7 +136,7 @@ Google Antigravity has built-in support for ADC and refreshes tokens automatical
 
 3.  *(Optional)* If you're configuring a third-party MCP client that doesn't have built-in ADC support, generate a bearer token (valid for one hour) to use in your client's `Authorization` header:
 
-    ```
+    ```bash
     gcloud auth application-default print-access-token
     ```
 
@@ -202,7 +202,7 @@ To configure an API key in Antigravity IDE or the Antigravity extension:
 
 2.  Add the following server configuration:
 
-    ```
+    ```json
     {
       "mcpServers": {
         "google-developer-knowledge": {
@@ -221,7 +221,7 @@ Configure the MCP server in your project's `.agents/mcp_config.json` file (or gl
 
 ### Google credentials
 
-```
+```json
 {
   "mcpServers": {
     "google-developer-knowledge": {
@@ -237,7 +237,7 @@ Configure the MCP server in your project's `.agents/mcp_config.json` file (or gl
 
 ### API key
 
-```
+```json
 {
   "mcpServers": {
     "google-developer-knowledge": {
@@ -256,7 +256,7 @@ Configure the MCP server in your project's `.agents/mcp_config.json` file (or gl
 
 Run the following command in your terminal:
 
-```
+```bash
 claude mcp add google-developer-knowledge \
   --transport http https://developerknowledge.googleapis.com/mcp \
   --header "X-Goog-Api-Key: YOUR_API_KEY"
@@ -266,7 +266,7 @@ claude mcp add google-developer-knowledge \
 
 To configure Cursor, edit `.cursor/mcp.json` in your project root or `~/.cursor/mcp.json` for global access:
 
-```
+```json
 {
   "mcpServers": {
     "google-developer-knowledge": {
@@ -287,7 +287,7 @@ To configure Cursor, edit `.cursor/mcp.json` in your project root or `~/.cursor/
 
 To configure GitHub Copilot in VS Code for a specific workspace, create or edit `.vscode/mcp.json` :
 
-```
+```json
 {
   "servers": {
     "google-developer-knowledge": {
@@ -304,7 +304,7 @@ To configure GitHub Copilot in VS Code for a specific workspace, create or edit 
 
 To make the server available across all VS Code workspaces, open the Command Palette, run **MCP: Open User Configuration** , and add the following to the `mcp.json` file in your [user profile](https://code.visualstudio.com/docs/configure/profiles) :
 
-```
+```json
 {
   "servers": {
     "google-developer-knowledge": {
@@ -321,7 +321,7 @@ To make the server available across all VS Code workspaces, open the Command Pal
 
 To configure Codex CLI or the Codex agent, add the server configuration to `~/.codex/config.toml` (or your project's `.codex/config.toml` ):
 
-```
+```toml
 [mcp_servers.google-developer-knowledge]
   url = "https://developerknowledge.googleapis.com/mcp"
   http_headers = { "X-Goog-Api-Key" = "YOUR_API_KEY" }
@@ -342,7 +342,7 @@ Configure an HTTP transport server with the following settings:
 
 Standard JSON configuration template:
 
-```
+```json
 {
   "mcpServers": {
     "google-developer-knowledge": {
@@ -359,7 +359,7 @@ Standard JSON configuration template:
 
 If your MCP client doesn't have built-in ADC support, you can authenticate with ADC by passing the bearer token from `gcloud auth application-default print-access-token` and your Google Cloud project ID in the request headers:
 
-```
+```json
 {
   "mcpServers": {
     "google-developer-knowledge": {
@@ -383,7 +383,7 @@ To authenticate using a standalone OAuth 2.0 client ID and secret:
 
 1.  Add the MCP server endpoint to your client configuration without an API key header:
 
-    ```
+    ```json
     {
       "mcpServers": {
         "google-developer-knowledge": {
@@ -430,28 +430,28 @@ Select your coding assistant to install the `retrieving-developer-knowledge` ski
 
 ### Google Antigravity
 
-```
+```bash
 npx skills add google/skills --skill retrieving-developer-knowledge \
   --agent=antigravity
 ```
 
 ### Claude Code
 
-```
+```bash
 npx skills add google/skills --skill retrieving-developer-knowledge \
   --agent=claude-code
 ```
 
 ### Cursor
 
-```
+```bash
 npx skills add google/skills --skill retrieving-developer-knowledge \
   --agent=cursor
 ```
 
 ### Codex
 
-```
+```bash
 npx skills add google/skills --skill retrieving-developer-knowledge \
   --agent=codex
 ```
@@ -460,13 +460,13 @@ npx skills add google/skills --skill retrieving-developer-knowledge \
 
 For other AI assistants supporting the open Agent Skills standard, run:
 
-```
+```bash
 npx skills add google/skills --skill retrieving-developer-knowledge
 ```
 
 To update your installed skills to the latest version, run:
 
-```
+```bash
 npx skills update
 ```
 
@@ -492,7 +492,7 @@ To ensure fast and cost-effective responses, follow these prompt engineering bes
 
 - **Add custom agent rules** : if you aren't using the `retrieving-developer-knowledge` skill, add project-level guidelines to your assistant's instruction files (for example, `.cursorrules` , `CLAUDE.md` , or `.github/copilot-instructions.md` ) to restrict automatic full-page fetches:
 
-  ```
+  ```markdown
   When searching Google developer documentation, inspect search_documents
   snippets first. Do not call get_documents unless the snippet lacks
   necessary code context.
@@ -530,7 +530,7 @@ Set up a Model Armor floor setting with MCP sanitization enabled. For more infor
 
 See the following example command:
 
-```
+```bash
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --enable-floor-setting-enforcement=TRUE \
@@ -553,7 +553,7 @@ Note the following settings:
 
 To stop Model Armor from automatically scanning traffic to and from Google MCP servers based on the project's floor settings, run the following command:
 
-```
+```bash
 gcloud model-armor floorsettings update \
   --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
   --remove-integrated-services=GOOGLE_MCP_SERVER

@@ -34,7 +34,7 @@ Use this tool to find documentation about Google developer products. The documen
 
 - Go: go.dev
 
-- Google AI: ai.google.dev
+- Google AI Studio: aistudio.google.com
 
 - Google Antigravity: antigravity.google
 
@@ -60,7 +60,7 @@ The following code sample shows how to use `curl` to call the `search_documents`
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://developerknowledge.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

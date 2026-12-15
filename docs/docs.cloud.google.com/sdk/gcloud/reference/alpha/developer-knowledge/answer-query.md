@@ -22,13 +22,13 @@ EXAMPLES
 
 To answer a question using grounded generation:
 
-```
+```bash
 gcloud alpha developer-knowledge answer-query --query="What is the difference between a global and regional load balancer?"
 ```
 
 To answer a question with corpus filtering:
 
-```
+```bash
 gcloud alpha developer-knowledge answer-query --query="How do I deploy a Cloud Run function?" --query-filter='data_source = "docs.cloud.google.com"'
 ```
 
@@ -60,10 +60,10 @@ NOTES
 
 This command is currently in alpha and might change without notice. If this command fails with API permission errors despite specifying the correct project, you might be trying to access an API with an invitation-only early access allowlist. These variants are also available:
 
-```
+```bash
 gcloud developer-knowledge answer-query
 ```
 
-```
+```bash
 gcloud beta developer-knowledge answer-query
 ```

@@ -24,7 +24,7 @@ The Developer Knowledge API client libraries use Application Default Credentials
 
 To set up local authentication credentials, run the following command:
 
-```
+```bash
 gcloud auth application-default login
 ```
 
@@ -36,19 +36,19 @@ To install the official Developer Knowledge API client library, select your prog
 
 ### Python
 
-```
+```bash
 pip install --upgrade google-developer-knowledge
 ```
 
 ### Node.js and TypeScript
 
-```
+```bash
 npm install @google/developer-knowledge
 ```
 
 ### Go
 
-```
+```bash
 go get cloud.google.com/go/developerknowledge/apiv1
 ```
 
@@ -56,7 +56,7 @@ go get cloud.google.com/go/developerknowledge/apiv1
 
 If you use Maven, add the following dependency to your `pom.xml` file:
 
-```
+```xml
 <dependency>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-developer-knowledge</artifactId>
@@ -66,7 +66,7 @@ If you use Maven, add the following dependency to your `pom.xml` file:
 
 If you use Gradle, add the following dependency to your `build.gradle` file:
 
-```
+```groovy
 implementation 'com.google.cloud:google-cloud-developer-knowledge:0.6.0'
 ```
 
@@ -78,7 +78,7 @@ Select a language tab to view an example of how to call `AnswerQuery` :
 
 ### Python
 
-```
+```python
 from google.cloud import developer_knowledge_v1
 
 
@@ -112,7 +112,7 @@ def answer_query(
 
 ### Node.js and TypeScript
 
-```
+```javascript
 const {DeveloperKnowledgeClient} = require('@google/developer-knowledge');
 
 /**
@@ -147,7 +147,7 @@ async function answerQuery(
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -188,7 +188,7 @@ func answerQuery(w io.Writer, query string) (*developerknowledgepb.AnswerQueryRe
 
 ### Java
 
-```
+```java
 import com.google.developers.knowledge.v1.AnswerQueryRequest;
 import com.google.developers.knowledge.v1.AnswerQueryResponse;
 import com.google.developers.knowledge.v1.DeveloperKnowledgeClient;
@@ -231,7 +231,7 @@ Select a language tab to view an example of how to search document chunks:
 
 ### Python
 
-```
+```python
 from google.cloud import developer_knowledge_v1
 
 
@@ -274,7 +274,7 @@ def search_document_chunks(
 
 ### Node.js and TypeScript
 
-```
+```javascript
 const {DeveloperKnowledgeClient} = require('@google/developer-knowledge');
 
 /**
@@ -313,7 +313,7 @@ async function searchDocumentChunks(
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -365,7 +365,7 @@ func searchDocumentChunks(w io.Writer, query string, pageSize int32) ([]*develop
 
 ### Java
 
-```
+```java
 import com.google.developers.knowledge.v1.DeveloperKnowledgeClient;
 import com.google.developers.knowledge.v1.DeveloperKnowledgeClient.SearchDocumentChunksPagedResponse;
 import com.google.developers.knowledge.v1.DocumentChunk;
@@ -422,7 +422,7 @@ Select a language tab to view an example of how to call `GetDocument` :
 
 ### Python
 
-```
+```python
 from google.cloud import developer_knowledge_v1
 
 
@@ -458,7 +458,7 @@ def get_document(
 
 ### Node.js and TypeScript
 
-```
+```javascript
 const {DeveloperKnowledgeClient} = require('@google/developer-knowledge');
 
 /**
@@ -489,7 +489,7 @@ async function getDocument(
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -529,7 +529,7 @@ func getDocument(w io.Writer, name string) (*developerknowledgepb.Document, erro
 
 ### Java
 
-```
+```java
 import com.google.developers.knowledge.v1.DeveloperKnowledgeClient;
 import com.google.developers.knowledge.v1.Document;
 import com.google.developers.knowledge.v1.GetDocumentRequest;
@@ -577,7 +577,7 @@ Select a language tab to view an example of how to call `BatchGetDocuments` :
 
 ### Python
 
-```
+```python
 from typing import List, Optional
 
 from google.cloud import developer_knowledge_v1
@@ -619,7 +619,7 @@ def batch_get_documents(
 
 ### Node.js and TypeScript
 
-```
+```javascript
 const {DeveloperKnowledgeClient} = require('@google/developer-knowledge');
 
 /**
@@ -655,7 +655,7 @@ async function batchGetDocuments(
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -696,7 +696,7 @@ func batchGetDocuments(w io.Writer, names []string) (*developerknowledgepb.Batch
 
 ### Java
 
-```
+```java
 import com.google.developers.knowledge.v1.BatchGetDocumentsRequest;
 import com.google.developers.knowledge.v1.BatchGetDocumentsResponse;
 import com.google.developers.knowledge.v1.DeveloperKnowledgeClient;
