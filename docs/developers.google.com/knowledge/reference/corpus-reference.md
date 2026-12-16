@@ -60,11 +60,15 @@ The Developer Knowledge API and MCP server can search and get documents from pub
 
 - [mapsplatform.google.com](https://mapsplatform.google.com)
 
+- [openxla.org](https://openxla.org)
+
 - [pay.google.com](https://pay.google.com)
 
 - [source.android.com](https://source.android.com)
 
 - [web.dev](https://web.dev)
+
+- [webrtc.org](https://webrtc.org)
 
 - [www.tensorflow.org](http://www.tensorflow.org)
 

@@ -10,6 +10,17 @@ This page provides information about updates to the Developer Knowledge API and 
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the feed URL directly: `https://developers.google.com/feeds/developer-knowledge-release-notes.xml` .
 
+## December 14, 2026
+
+Feature
+
+The following domains are now included in the corpus:
+
+- [openxla.org](https://openxla.org)
+- [webrtc.org](https://webrtc.org)
+
+See the full list of supported domains in the [Corpus Reference](https://developers.google.com/knowledge/reference/corpus-reference) .
+
 ## December 08, 2026
 
 Feature
