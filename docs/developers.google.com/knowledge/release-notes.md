@@ -10,6 +10,12 @@ This page provides information about updates to the Developer Knowledge API and 
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the feed URL directly: `https://developers.google.com/feeds/developer-knowledge-release-notes.xml` .
 
+## December 16, 2026
+
+Feature
+
+The Developer Knowledge API and Developer Knowledge MCP server now support unauthenticated access. You can try `SearchDocumentChunks` , `GetDocument` , and `BatchGetDocuments` (and the `search_documents` and `get_documents` MCP tools) without an API key or any other credentials, subject to shared per-IP [rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) . `AnswerQuery` still requires a Google Cloud project. For dedicated per-project quotas, [authenticate](https://developers.google.com/knowledge/api#authentication) with a Google Cloud project as before.
+
 ## December 14, 2026
 
 Feature

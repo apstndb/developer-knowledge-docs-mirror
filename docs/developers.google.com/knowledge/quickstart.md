@@ -10,7 +10,7 @@ This guide shows you how to get started with the Developer Knowledge API. You'll
 
 ## Before you begin
 
-Before you start using the Developer Knowledge API, make sure you complete the following steps.
+To get dedicated per-project quotas, enable the Developer Knowledge API and create an API key using the following steps. If you'd rather try the search and retrieval requests first, you can skip ahead and omit the `key` query parameter; unauthenticated requests use lower, shared [rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) . The `AnswerQuery` request requires an API key.
 
 ### Enable the API
 
@@ -39,7 +39,7 @@ Before you start using the Developer Knowledge API, make sure you complete the f
 
 ## Generate answers from documentation
 
-Once you have your Developer Knowledge API key, you can start using the API. The following example shows how to ask a query and generate an answer drawn from the documentation:
+The following example shows how to ask a query and generate an answer drawn from the documentation:
 
 1.  Save your Developer Knowledge API key to an environment variable:
 

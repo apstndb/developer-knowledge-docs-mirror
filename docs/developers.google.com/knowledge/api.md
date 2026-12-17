@@ -58,7 +58,7 @@ Common use cases for the Developer Knowledge API include the following:
 
 ## Enable the API
 
-To use the Developer Knowledge API, you first need to enable it for your Google Cloud project.
+To get dedicated per-project quotas for the Developer Knowledge API, enable it for your Google Cloud project. You can also try the API without a project; refer to [Unauthenticated access](https://developers.google.com/knowledge/api#unauthenticated-access) .
 
 > **Tip:** If you don't have a Google Cloud project, create one using the [Google Cloud](https://developers.google.com/workspace/guides/create-project) or [Firebase](https://firebase.google.com/docs/android/setup#create-firebase-project) instructions.
 
@@ -68,11 +68,15 @@ To use the Developer Knowledge API, you first need to enable it for your Google 
 
 ## Authentication
 
-You can authenticate requests to the Developer Knowledge API using one of the following methods:
+You can authenticate requests to the Developer Knowledge API using one of the following methods. Authenticated requests are associated with your Google Cloud project and use its [per-project quotas](https://developers.google.com/knowledge/quota#project-quotas) :
 
 - **API key** : authenticate direct [REST requests](https://developers.google.com/knowledge/quickstart) or the [Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp) using the `key` query parameter or the `X-Goog-Api-Key` header.
 - **Application Default Credentials (ADC), OAuth 2.0, or service accounts** : authenticate requests when using the official [client libraries](https://developers.google.com/knowledge/quickstart-client-libraries) or production workflows. To learn more about setting up credentials, refer to the [Application Default Credentials documentation](https://cloud.google.com/docs/authentication/provide-credentials-adc) .
 - **User credentials (gcloud CLI)** : authenticate CLI requests by signing in to your Google Cloud account with [`gcloud auth login`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) . Refer to the [gcloud CLI quickstart](https://developers.google.com/knowledge/quickstart-gcloud) for setup instructions.
+
+### Unauthenticated access
+
+You can call the Developer Knowledge API REST and RPC endpoints, or connect to the [Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp) , without any credentials before setting up a Google Cloud project. Unauthenticated access is available for `SearchDocumentChunks` , `GetDocument` , and `BatchGetDocuments` ; `AnswerQuery` requires a project credential. Unauthenticated requests share per-IP [rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) that are much lower than per-project quotas. When you exceed these limits, the API returns a `429 RESOURCE_EXHAUSTED` error. For dedicated quotas, authenticate using one of the methods in [Authentication](https://developers.google.com/knowledge/api#authentication) .
 
 ### OAuth scopes
 

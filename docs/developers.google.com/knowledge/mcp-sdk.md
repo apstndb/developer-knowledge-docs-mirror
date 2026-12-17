@@ -11,7 +11,7 @@ The official [Model Context Protocol (MCP) SDKs](https://modelcontextprotocol.io
 In this guide, you learn how to:
 
 - Install the MCP client SDK for Python or TypeScript.
-- Connect to the Developer Knowledge MCP server with an API key or Application Default Credentials (ADC).
+- Connect to the Developer Knowledge MCP server with an API key, Application Default Credentials (ADC), or no credentials.
 - Call the `search_documents` , `get_documents` , and `answer_query` tools.
 - Handle authentication, quota, and tool errors.
 
@@ -19,13 +19,13 @@ In this guide, you learn how to:
 
 ## Before you begin
 
-Before you start, complete the following sections.
+Complete the following steps to install the SDK and configure credentials.
 
 ### Enable the API and create credentials
 
-Enable the Developer Knowledge API in your Google Cloud project and create the credentials for your authentication method. For step-by-step instructions, refer to [Choose your authentication method](https://developers.google.com/knowledge/mcp#choose-auth) .
+For dedicated per-project quotas, enable the Developer Knowledge API in your Google Cloud project and create credentials by following [Choose your authentication method](https://developers.google.com/knowledge/mcp#choose-auth) .
 
-The examples in this guide use an API key. To use ADC instead, refer to [Authenticate with Application Default Credentials](https://developers.google.com/knowledge/mcp-sdk#adc) .
+The examples in this guide use an API key. To use ADC instead, refer to [Authenticate with Application Default Credentials](https://developers.google.com/knowledge/mcp-sdk#adc) . To try the server without a Google Cloud project, omit the `X-Goog-Api-Key` header; unauthenticated requests use lower, shared per-IP [rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) , and the `answer_query` tool isn't available.
 
 ### Install the MCP SDK
 
@@ -63,7 +63,7 @@ The Developer Knowledge MCP server uses the [Streamable HTTP transport](https://
 https://developerknowledge.googleapis.com/mcp
 ```
 
-To authenticate, pass your API key in the `X-Goog-Api-Key` HTTP header on every request. Don't pass the API key as a URL query parameter.
+To authenticate with a project API key, pass it in the `X-Goog-Api-Key` HTTP header on every request. (Don't pass it as a URL query parameter.) To connect without credentials under shared [unauthenticated rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) , remove the `DEVELOPERKNOWLEDGE_API_KEY` check and the `headers` option (in TypeScript, the `requestInit` option) from the following examples.
 
 The following example connects to the server and lists the available tools:
 
@@ -357,8 +357,8 @@ Access tokens expire, so long-running clients must refresh them. The following e
 
 Errors from the Developer Knowledge MCP server reach your code in two ways:
 
-- **Request errors** : authentication, permission, and quota errors are returned with an HTTP error status, such as `400` , `403` , or `429` . The SDKs raise these as exceptions: `MCPError` in Python and `StreamableHTTPError` in TypeScript. Catch these exceptions around your tool calls.
-- **Tool errors** : when a tool runs but can't complete the request, the result has `is_error` (Python) or `isError` (TypeScript) set to `true` , and the `content` field contains a text description of the problem. Check this field before reading the structured content.
+- **Request errors** : authentication, permission, and per-project quota errors are returned with an HTTP error status, such as `400` , `403` , or `429` . The SDKs raise these as exceptions: `MCPError` in Python and `StreamableHTTPError` in TypeScript. Catch these exceptions around your tool calls.
+- **Tool errors** : when a tool runs but can't complete the request, the result has `is_error` (Python) or `isError` (TypeScript) set to `true` , and the `content` field contains a text description of the problem. Check this field before reading the structured content. Unauthenticated [rate limit](https://developers.google.com/knowledge/quota#unauthenticated-limits) errors are returned this way rather than as HTTP `429` responses, with a message that tells you how long to wait before retrying. Calling `answer_query` without credentials also returns a tool error, because that tool requires a Google Cloud project.
 
 The following example handles both error types:
 

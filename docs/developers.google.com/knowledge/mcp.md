@@ -28,14 +28,13 @@ Use the `answer_query` tool when you want a direct answer to a question drawn fr
 
 ## Choose your authentication method
 
-The Developer Knowledge MCP server supports two authentication approaches depending on your development environment and AI assistant:
+You can connect to the Developer Knowledge MCP server without credentials to try it out, or authenticate with a Google Cloud project for dedicated per-project quotas:
 
-- **API key** : best for third-party IDEs and CLI agents such as Claude Code, Cursor, GitHub Copilot, Codex, and other remote MCP clients. Pass the API key in the `X-Goog-Api-Key` header over HTTPS.
+- **No credentials (unauthenticated)** : fastest way to test the server in remote MCP clients without creating a Google Cloud project. Requests use lower, shared per-IP [rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) , and the `answer_query` tool isn't available.
+- **API key** : best for regular use in third-party IDEs and CLI agents such as Claude Code, Cursor, GitHub Copilot, Codex, and other remote MCP clients. Pass the API key in the `X-Goog-Api-Key` header over HTTPS.
 - **OAuth and ADC** : best for Google Antigravity, which has built-in support for [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/application-default-credentials) , or for enterprise workflows that require an OAuth 2.0 bearer token or standalone OAuth 2.0 client ID instead of an API key.
 
-Generate the credentials required for your chosen authentication method to allow your AI assistant or coding agent to authenticate requests with the Developer Knowledge MCP server service.
-
-Select a tab to create your credentials:
+If you're connecting without credentials, skip to [Configure your IDE or coding agent](https://developers.google.com/knowledge/mcp#configure-ide) . Otherwise, select a tab to create your credentials:
 
 ### API key
 
@@ -142,13 +141,15 @@ Google Antigravity has built-in support for ADC and refreshes tokens automatical
 
 ### OAuth client ID
 
-Create an OAuth 2.0 client ID and secret if your AI assistant uses an interactive OAuth flow because Google remote MCP servers don't support OAuth Dynamic Client Registration (DCR).
+Create an OAuth 2.0 client ID and secret if your AI assistant lets you configure OAuth client credentials statically (such as Cursor or Claude Code custom connectors), because Google remote MCP servers don't support OAuth Dynamic Client Registration (DCR).
+
+> **Note:** Because the Developer Knowledge MCP server accepts unauthenticated requests, clients that only start an OAuth sign-in flow when the server returns a `401` challenge (such as VS Code) connect anonymously instead of prompting you to sign in. For these clients, use an API key or an ADC bearer token instead.
 
 1.  Go to the [Branding page](https://console.cloud.google.com/auth/branding?project=_) and select your project. Enter an **App name** and **User support email** , and click **Save** .
 2.  Go to the [Audience page](https://console.cloud.google.com/auth/audience?project=_) and set the **User type** to **External** .
 3.  On the same page, click **Add users** under **Test users** , enter your Google email address, and click **Save** .
 4.  Go to the [Clients page](https://console.cloud.google.com/auth/clients?project=_) , click **Create client** , and choose the application type required by your MCP client:
-    - Select **Desktop app** for desktop clients that prompt for a client ID and secret (such as VS Code).
+    - Select **Desktop app** for desktop clients that prompt for a client ID and secret.
     - Select **Web application** and add your client's redirect URI for clients that require static OAuth redirect callbacks (such as Cursor or Claude Code custom connectors). Use the exact redirect URI that your client documents; custom redirect URIs aren't supported. For client-specific redirect URIs, refer to [Configure MCP in an AI application](https://docs.cloud.google.com/mcp/configure-mcp-ai-application#client-specific-guidance) .
 5.  Click **Create** , then copy your **Client ID** and **Client secret** (or download the JSON client credentials file).
 
@@ -162,13 +163,15 @@ The Developer Knowledge MCP server accepts the following OAuth scopes:
 
 ## Configure your IDE or coding agent
 
-After obtaining your credentials, follow the setup instructions for your coding environment. The instructions for each coding environment support the following authentication methods:
+Follow the setup instructions for your coding environment. To try the server without a Google Cloud project, omit the `X-Goog-Api-Key` header (or `--header` flag) from any of the API key examples; unauthenticated requests use lower, shared per-IP [rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) .
 
-| Coding environment                         | Authentication methods                            |
-|--------------------------------------------|---------------------------------------------------|
-| Google Antigravity                         | Built-in Google credentials (ADC) or API key      |
-| Claude Code, Cursor, GitHub Copilot, Codex | API key                                           |
-| Other                                      | API key, ADC bearer token, or OAuth 2.0 client ID |
+The instructions for each coding environment support the following authentication methods:
+
+| Coding environment                         | Authentication methods                                            |
+|--------------------------------------------|-------------------------------------------------------------------|
+| Google Antigravity                         | Built-in Google credentials (ADC), API key, or no credentials     |
+| Claude Code, Cursor, GitHub Copilot, Codex | API key or no credentials                                         |
+| Other                                      | No credentials, API key, ADC bearer token, or OAuth 2.0 client ID |
 
 To use an ADC bearer token or OAuth 2.0 client ID with Claude Code, Cursor, GitHub Copilot, or Codex, follow the instructions in the **Other** tab.
 
@@ -333,6 +336,26 @@ To configure Codex CLI or the Codex agent, add the server configuration to `~/.c
 
 To configure any other remote MCP client (such as JetBrains AI Assistant, Windsurf, Cline, Zed, Continue, or Claude Desktop), or to use an ADC bearer token or OAuth 2.0 client ID in a third-party client, select your authentication method:
 
+### No credentials
+
+Configure an HTTP transport server with just the server URL:
+
+- **Server URL** : `https://developerknowledge.googleapis.com/mcp`
+
+Standard JSON configuration template:
+
+```json
+{
+  "mcpServers": {
+    "google-developer-knowledge": {
+      "url": "https://developerknowledge.googleapis.com/mcp"
+    }
+  }
+}
+```
+
+Unauthenticated requests use shared per-IP [rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) , and the `answer_query` tool returns an error. For dedicated per-project quotas and `answer_query` , add an API key or OAuth credential instead.
+
 ### API key
 
 Configure an HTTP transport server with the following settings:
@@ -379,7 +402,7 @@ The `X-Goog-User-Project` header requires the `serviceusage.services.use` permis
 
 ### OAuth client ID
 
-To authenticate using a standalone OAuth 2.0 client ID and secret:
+To authenticate using a standalone OAuth 2.0 client ID and secret in a client that supports static OAuth configuration (such as Cursor or Claude Code custom connectors):
 
 1.  Add the MCP server endpoint to your client configuration without an API key header:
 
@@ -393,16 +416,13 @@ To authenticate using a standalone OAuth 2.0 client ID and secret:
     }
     ```
 
-    > **Note:** VS Code uses a top-level `servers` key instead of `mcpServers` . Add the server to `.vscode/mcp.json` in the folder that you open as your workspace, or run **MCP: Open User Configuration** from the Command Palette to make it available in all workspaces. For the VS Code file structure, refer to the **GitHub Copilot** tab and omit the `headers` section.
-
-2.  Complete the OAuth setup for your client:
-
-    - **Interactive prompt (such as VS Code)** : send a test prompt to the agent. When prompted that Dynamic Client Registration isn't supported, proceed and enter your **Client ID** and **Client secret** , then sign in with your Google Account.
-    - **Static OAuth configuration (such as Cursor or Claude Code)** : provide your OAuth client ID, client secret, and redirect URI in your client's OAuth settings. For client-specific instructions, refer to [Configure MCP in an AI application](https://docs.cloud.google.com/mcp/configure-mcp-ai-application#client-specific-guidance) .
+2.  Provide your OAuth client ID, client secret, and redirect URI in your client's OAuth settings. For client-specific instructions, refer to [Configure MCP in an AI application](https://docs.cloud.google.com/mcp/configure-mcp-ai-application#client-specific-guidance) .
 
     If your client asks you to specify OAuth scopes, use `https://www.googleapis.com/auth/devprofiles.full_control` .
 
 You don't need to specify a Google Cloud project ID in this configuration. Requests are attributed to the project that owns your OAuth client ID.
+
+> **Note:** Clients that only start an OAuth sign-in flow when the server returns a `401` challenge (such as VS Code) connect to the Developer Knowledge MCP server anonymously under shared [rate limits](https://developers.google.com/knowledge/quota#unauthenticated-limits) instead of prompting you to sign in. For these clients, use the **API key** or **ADC bearer token** tab instead.
 
 ## Verify the connection
 
@@ -583,25 +603,26 @@ If you encounter issues connecting to or querying the Developer Knowledge MCP se
 
 | Symptom or error                                | Likely cause                                                       | Resolution                                                                                                                                                                 |
 |-------------------------------------------------|--------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `400 Bad Request: API key not valid`            | The API key string is missing, invalid, or malformed.              | Verify that the API key was copied correctly and configured in the `headers` object with the `X-Goog-Api-Key` key. Don't pass the API key as a query parameter in the URL. |
+| `400 Bad Request: API key not valid`            | The API key string is invalid or malformed.                        | Verify that the API key was copied correctly and configured in the `headers` object with the `X-Goog-Api-Key` key. Don't pass the API key as a query parameter in the URL. |
 | `403 PERMISSION_DENIED: API target restriction` | The API key restriction list excludes the Developer Knowledge API. | Update your API key restrictions on the Credentials page in the Google Cloud console to include Developer Knowledge API.                                                   |
 
 ### OAuth and ADC errors
 
-| Symptom or error                                                                      | Likely cause                                                                                                             | Resolution                                                                                                                                                                                 |
-|---------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `401 UNAUTHENTICATED` or missing ADC credentials                                      | Application Default Credentials or ADC bearer tokens are expired or not initialized.                                     | Run `gcloud auth application-default login --project=PROJECT_ID` to refresh local credentials, or run `gcloud auth application-default print-access-token` to generate a new bearer token. |
-| `403 PERMISSION_DENIED` : `API requires a quota project, which is not set by default` | The request uses an ADC bearer token without an `X-Goog-User-Project` header.                                            | Add the `X-Goog-User-Project` header with your Google Cloud project ID to your MCP client configuration.                                                                                   |
-| `403 PERMISSION_DENIED` with an `X-Goog-User-Project` header                          | Your account lacks the `serviceusage.services.use` permission on the project in the header.                              | Ask a project administrator to grant you the Service Usage Consumer role ( `roles/serviceusage.serviceUsageConsumer` ).                                                                    |
-| `403 access_denied` / "Access blocked: authorization error"                           | Your OAuth consent screen uses the **External** user type in testing mode, and your account isn't listed as a test user. | In **Google Cloud console** \> **Auth Platform** \> **Audience** , add your active Google email address under **Test users** .                                                             |
-| OAuth client error or invalid redirect URI                                            | The OAuth client was created with an unsupported application type or missing redirect URI.                               | Use **Desktop app** for clients with interactive prompts (such as VS Code), or **Web application** with your client's authorized redirect URI (such as Cursor or Claude Code).             |
+| Symptom or error                                                                      | Likely cause                                                                                                             | Resolution                                                                                                                                                                                                                                                                                      |
+|---------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `401 UNAUTHENTICATED` or missing ADC credentials                                      | Application Default Credentials or ADC bearer tokens are expired or not initialized.                                     | Run `gcloud auth application-default login --project=PROJECT_ID` to refresh local credentials, or run `gcloud auth application-default print-access-token` to generate a new bearer token.                                                                                                      |
+| `403 PERMISSION_DENIED` : `API requires a quota project, which is not set by default` | The request uses an ADC bearer token without an `X-Goog-User-Project` header.                                            | Add the `X-Goog-User-Project` header with your Google Cloud project ID to your MCP client configuration.                                                                                                                                                                                        |
+| `403 PERMISSION_DENIED` with an `X-Goog-User-Project` header                          | Your account lacks the `serviceusage.services.use` permission on the project in the header.                              | Ask a project administrator to grant you the Service Usage Consumer role ( `roles/serviceusage.serviceUsageConsumer` ).                                                                                                                                                                         |
+| `403 access_denied` / "Access blocked: authorization error"                           | Your OAuth consent screen uses the **External** user type in testing mode, and your account isn't listed as a test user. | In **Google Cloud console** \> **Auth Platform** \> **Audience** , add your active Google email address under **Test users** .                                                                                                                                                                  |
+| OAuth client error or invalid redirect URI                                            | The OAuth client was created with an unsupported application type or missing redirect URI.                               | Use **Desktop app** for clients that prompt for a client ID and secret, or **Web application** with your client's authorized redirect URI (such as Cursor or Claude Code). If your client only starts OAuth on a `401` challenge (such as VS Code), use an API key or ADC bearer token instead. |
 
 ### Quota and safety filter errors
 
-| Symptom or error                         | Likely cause                                                            | Resolution                                                                                                                                                                                                                                                                                                              |
-|------------------------------------------|-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `429 RESOURCE_EXHAUSTED`                 | You have reached your project's quota limit.                            | Check your usage on the [Developer Knowledge API quotas page](https://console.cloud.google.com/apis/api/developerknowledge.googleapis.com/quotas) in the Google Cloud console. To learn about limits and request an increase, refer to [Developer Knowledge API quota](https://developers.google.com/knowledge/quota) . |
-| `403 PERMISSION_DENIED` with Model Armor | A false positive from the Model Armor PIJB filter blocked a safe query. | Set PIJB filter confidence to `HIGH_AND_ABOVE` in your Model Armor template settings.                                                                                                                                                                                                                                   |
+| Symptom or error                                                                                             | Likely cause                                                                                                                                                            | Resolution                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+|--------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `429 RESOURCE_EXHAUSTED` , or a tool error that starts with `Rate limit exceeded for unauthenticated access` | You reached your project's quota limit ( `429` ) or an [unauthenticated rate limit](https://developers.google.com/knowledge/quota#unauthenticated-limits) (tool error). | If you're connecting without credentials, wait for the retry delay in the error message or authenticate with an API key, OAuth, or ADC for dedicated per-project quotas. Otherwise, check your usage on the [Developer Knowledge API quotas page](https://console.cloud.google.com/apis/api/developerknowledge.googleapis.com/quotas) in the Google Cloud console. For limits and quota increase instructions, refer to [Quotas and limits](https://developers.google.com/knowledge/quota) . |
+| Tool error that starts with `Anonymous calls to AnswerQuery are not permitted`                               | You called `answer_query` without credentials. The `answer_query` tool requires a Google Cloud project.                                                                 | Authenticate with an API key, OAuth, or ADC, or use `search_documents` and `get_documents` instead.                                                                                                                                                                                                                                                                                                                                                                                          |
+| `403 PERMISSION_DENIED` with Model Armor                                                                     | A false positive from the Model Armor PIJB filter blocked a safe query.                                                                                                 | Set PIJB filter confidence to `HIGH_AND_ABOVE` in your Model Armor template settings.                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Included documentation
 

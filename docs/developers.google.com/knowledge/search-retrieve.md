@@ -461,12 +461,13 @@ curl "https://developerknowledge.googleapis.com/v1/documents:searchDocumentChunk
 The Developer Knowledge API returns standard HTTP status codes. The following functional examples map HTTP status codes and their causes in the Developer Knowledge API:
 
 - **`400 INVALID_ARGUMENT`** :
+  - The API key is invalid.
   - The `filter` expression string exceeds 500 characters.
   - The `update_time` timestamp is invalid (must use RFC 3339 format).
   - More than 20 document names were provided in a `BatchGetDocuments` request.
-- **`401 UNAUTHENTICATED`** : the request is missing an API key or Bearer token, or uses invalid credentials. Refer to [Authentication](https://developers.google.com/knowledge/api#authentication) .
+- **`401 UNAUTHENTICATED`** : the request includes an expired or invalid OAuth 2.0 bearer token or other authentication credential, or calls `AnswerQuery` without a project credential. Refer to [Authentication](https://developers.google.com/knowledge/api#authentication) .
 - **`404 NOT_FOUND`** : the requested document name does not exist or belongs to a domain that isn't included in the corpus.
-- **`429 RESOURCE_EXHAUSTED`** : the project has exceeded its quota. See [Quota and limits](https://developers.google.com/knowledge/quota) .
+- **`429 RESOURCE_EXHAUSTED`** : the request exceeded a per-project quota or an [unauthenticated rate limit](https://developers.google.com/knowledge/quota#unauthenticated-limits) . Refer to [Quotas and limits](https://developers.google.com/knowledge/quota) .
 
 ## What's next
 
